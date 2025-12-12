@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Level up babee</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Animate CSS -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+</head>
+
+<body style="background-image: url('https://plus.unsplash.com/premium_photo-1663839412026-51a44cfadfb8?q=80&w=687&auto=format&fit=crop');"
+    class="flex justify-center h-screen items-center">
+
+    <!-- Kartu -->
+    <div id="kartu"
+        class="bg-white border px-10 py-8 border-4 border-gray-300 shadow-lg shadow-pink-300 rounded-xl text-center animate__animated animate__backInDown m-8 w-80">
+        
+        <h1 class="text-3xl">Happy Birthday</h1>
+        <h1 class="text-4xl text-pink-500 font-bold animate__animated animate__pulse animate__infinite">Liaa</h1>
+
+        <button onclick="ubahkartu()" 
+            class="p-2 bg-pink-600 text-white rounded mt-5 hover:bg-pink-900 transition ease-in w-full animate__animated animate__delay-1s animate__tada">
+            Klik disini yaawww!
+        </button>
+    </div>
+
+    <!-- Audio -->
+    <audio id="musik" src="https://drive.google.com/file/d/11x74dvHqMXfm9jNQTECZZ8ivlOFLIWpW/view?usp=sharing"></audio>
+    <!-- ganti 'music.mp3' dengan link mp3 atau file lokal -->
+
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/@tsparticles/confetti@3.0.3/tsparticles.confetti.bundle.min.js"></script>
+
+    <script>
+        // confetti awal
+        confetti({
+            particleCount: 100,
+            spread: 70,
+            origin: { y: 0.6 },
+        });
+
+        let kartu = document.getElementById('kartu');
+        let musik = document.getElementById('musik');
+
+        function ubahkartu() {
+            // Play musik (baru bisa play setelah user klik tombol)
+            musik.play();
+
+            kartu.innerHTML = `
+                <h1 class="font-semibold text-wrap animate__animated animate__zoomIn">
+                    happy 19th birthday darling, semoga kedepannya lia jadi pribadi yang lebih baik lagi
+                    yang bermanfaat ya, panjang umur sehat selalu, wish you all the best babee 💗🎊
+                </h1>
+
+                <h2 class="mt-3 animate__animated animate__fadeIn">
+                    - Dari : Ridho -
+                </h2>
+
+                <button onclick="refresh()"
+                    class="p-2 bg-pink-600 text-white rounded mt-5 hover:bg-pink-900 transition ease-in w-full animate__animated animate__delay-1s animate__tada">
+                    Tutup
+                </button>
+            `;
+        }
+
+        function refresh() {
+            location.reload();
+        }
+    </script>
+</body>
+</html>
